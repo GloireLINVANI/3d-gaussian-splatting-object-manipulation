@@ -1,15 +1,17 @@
-# 3D Gaussian Splatting Manipulation Project
+# 3D Gaussian Splatting Object Manipulation
 
-This repository contains our approach to manipulate and visualize 3D gaussian splats, with scene
-navigation and gaussians labeling functionalities.
+This repository contains our approach to visualizing and manipulating 3D Gaussian splats, with scene
+navigation and Gaussian labeling features.
+
+We developed it for the Image Analysis and Computer Vision course at École Polytechnique in fall 2024.
 
 ## Overview
 
 The codebase has 4 main components:
 
-- `gaussians_selection.js` that contains the implementation of the viewer with all gaussians manipulation
+- `Web_Viewer_Gaussians_Selection/gaussians_selection.js` that contains the implementation of the viewer with all gaussians manipulation
   functionalities
-- `index.html` that initializes the page
+- `Web_Viewer_Gaussians_Selection/index.html` that initializes the page
 - `deep_learning_segmentation.py` that assigns labels to gaussians by applying our "Majority Vote" mechanism on
   segmented images
 - `3D_clustering/k_means.py` that assigns labels to gaussians using our KMEANS clustering algorithm
@@ -29,7 +31,7 @@ You can start a simple web server in the relevant directory:
 Using Python:
 
 ```shell
-cd your_directory/; python3 -m http.server [portNumber]
+cd Web_Viewer_Gaussians_Selection/; python3 -m http.server [portNumber]
 ```
 
 Then access it from http://localhost:portNumber/
@@ -37,14 +39,14 @@ Then access it from http://localhost:portNumber/
 Alternatively, you can use Live Server if you edit your code with Visual Studio Code:
 https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer
 
-### Loading a Labelled PLY File
+### Loading a Labeled PLY File
 
-If you already have a PLY file labeled by one of our labelisation programs (`deep_learning_segmentation.py` or
-`k_means.py`), you can simply drag and drop that file into viewer's page.
+If you already have a PLY file labeled by one of our labeling scripts (`deep_learning_segmentation.py` or
+`3D_clustering/k_means.py`), you can simply drag and drop that file into viewer's page.
 
-### Gaussians Labelisation
+### Labeling Gaussians
 
-To assign labels to gaussians you can use either of our labelisation programs:
+To assign labels to gaussians you can use either of our labeling scripts:
 
 ### Using Deep Learning Segmentation
 
@@ -68,10 +70,10 @@ python deep_learning_segmentation.py \
 
 ### Using K-means Clustering
 
-For `k_means.py`, you only need the input PLY file. Run:
+For `3D_clustering/k_means.py`, you only need the input PLY file. Run:
 
 ```shell
-python kmeans.py --file_path "path/to/point_cloud.ply" --save_path "path/to/save/file.ply"
+python 3D_clustering/k_means.py --file_path "path/to/point_cloud.ply" --save_path "path/to/save/file.ply"
 ```
 
 ## Controls
@@ -82,9 +84,11 @@ python kmeans.py --file_path "path/to/point_cloud.ply" --save_path "path/to/save
 - Click - select object<br>
 - H/K - move left/right<br>
 - U/J - move up/down<br>
-- Del - delete an object<br>
+- Del - hide the selected object<br>
 - R - reset all movements<br>
-- Shift+R - reset all objects
+- Shift+R - show all hidden objects<br>
+- Apply Color / Reset Color buttons - recolor the selected object with the color picker, or restore its color<br>
+- C - reset all colors
 
 ### Movement (Arrow Keys)
 
@@ -128,12 +132,10 @@ python kmeans.py --file_path "path/to/point_cloud.ply" --save_path "path/to/save
 - Press `p` to resume default animation
 - Drag and drop .ply file to convert to .splat
 - Drag and drop cameras.json to load cameras
-  I'll add an "Authors" section at the end of the README, following standard practices for academic/project
-  documentation.
 
 ## Authors
 
-- **Gloire LINVANI** - *École Polytechnique, Télécom Paris, France*
+- **Gloire LINVANI**
 - **Onur BASCI**
 - **Dimah BASSAL**
 
